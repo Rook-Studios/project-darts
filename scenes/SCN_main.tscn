@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b2qdvmr04q3xu"]
+
+[ext_resource type="PackedScene" uid="uid://kaeb7fhb5c7" path="res://scenes/board/SCN_dartboard.tscn" id="1_rfoqc"]
+[ext_resource type="Script" uid="uid://bkrr57iq0f6ri" path="res://scripts/SCR_main.gd" id="1_tm8up"]
+[ext_resource type="Script" uid="uid://dia85a35depek" path="res://scripts/player/SCR_player_throw.gd" id="3_58i30"]
+[ext_resource type="Script" uid="uid://cu0i3fancqihx" path="res://scripts/dart/SCR_dart_presentation.gd" id="3_ot71c"]
+
+[node name="Main" type="Node2D" unique_id=411841450]
+script = ExtResource("1_tm8up")
+
+[node name="Dartboard" parent="." unique_id=1170070612 instance=ExtResource("1_rfoqc")]
+position = Vector2(640, 400)
+scale = Vector2(1.8, 1.8)
+
+[node name="DartPresentation" type="Node2D" parent="Dartboard" unique_id=2136086951]
+z_index = 1
+script = ExtResource("3_ot71c")
+landed_scale = 1.4
+
+[node name="PlayerThrow" type="Node2D" parent="Dartboard" unique_id=956441198]
+z_index = 2
+script = ExtResource("3_58i30")
+
+[node name="DebugLabel" type="Label" parent="." unique_id=1673919776]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 64.0
+offset_bottom = 47.0
+text = "Click board to test scoring"

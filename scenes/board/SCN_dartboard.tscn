@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://kaeb7fhb5c7"]
+
+[ext_resource type="Script" uid="uid://crf11wb5otn37" path="res://scripts/board/SCR_dartboard.gd" id="1_tef6y"]
+
+[node name="Dartboard" type="Node2D" unique_id=1170070612]
+script = ExtResource("1_tef6y")
