@@ -117,3 +117,56 @@ static func _make_result(
 		"is_double": multiplier == 2,
 		"label": label
 	}
+
+
+# ---------------------------------------------------------------------------
+# Target coordinates
+# ---------------------------------------------------------------------------
+
+## Returns an ideal board-local aiming point for a segment and multiplier.
+static func get_target_point(
+	segment: int,
+	multiplier: int
+) -> Vector2:
+
+	assert(multiplier >= 1 and multiplier <= 3)
+
+	# Bull regions are handled separately.
+	if segment == 25:
+
+		assert(multiplier != 3)
+
+		if multiplier == 2:
+			return Vector2.ZERO
+
+		return Vector2.UP * (
+			(BULL_RADIUS + OUTER_BULL_RADIUS) / 2.0
+		)
+
+	# Find the angular position of the numbered segment.
+	var index: int = SEGMENT_ORDER.find(segment)
+
+	assert(index >= 0)
+
+	var angle: float = index * SEGMENT_ANGLE
+	var radius: float
+
+	# Select the midpoint of the appropriate scoring band.
+	match multiplier:
+
+		2:
+			radius = (
+				DOUBLE_INNER_RADIUS + DOUBLE_OUTER_RADIUS
+			) / 2.0
+
+		3:
+			radius = (
+				TREBLE_INNER_RADIUS + TREBLE_OUTER_RADIUS
+			) / 2.0
+
+		_:
+			radius = (
+				TREBLE_OUTER_RADIUS + DOUBLE_INNER_RADIUS
+			) / 2.0
+
+	return direction_from_angle(angle) * radius

@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://uwftbtambgh"]
+
+[ext_resource type="Script" uid="uid://dpi22hlrjfpig" path="res://scripts/ui/SCR_match_hud.gd" id="1_1xx7f"]
+[ext_resource type="PackedScene" uid="uid://yjx6px1murym" path="res://scenes/ui/SCN_score_panel.tscn" id="1_kqpdq"]
+
+[node name="MatchHUD" type="CanvasLayer" unique_id=1820258439]
+script = ExtResource("1_1xx7f")
+
+[node name="Root" type="Control" parent="." unique_id=703083243]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftColumn" type="VBoxContainer" parent="Root" unique_id=968666244]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 144.0
+offset_right = 244.0
+offset_bottom = 398.0
+theme_override_constants/separation = 12
+
+[node name="PlayerPanel" parent="Root/LeftColumn" unique_id=725821551 instance=ExtResource("1_kqpdq")]
+layout_mode = 2
+
+[node name="InfoPanel" type="PanelContainer" parent="Root/LeftColumn" unique_id=1448524715]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/LeftColumn/InfoPanel" unique_id=1202817283]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Content" type="VBoxContainer" parent="Root/LeftColumn/InfoPanel/Margin" unique_id=1345115729]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MatchLabel" type="Label" parent="Root/LeftColumn/InfoPanel/Margin/Content" unique_id=539973503]
+layout_mode = 2
+text = "Leg 1 : Best of 3"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Root/LeftColumn/InfoPanel/Margin/Content" unique_id=113324499]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ActionButton" type="Button" parent="Root/LeftColumn/InfoPanel/Margin/Content" unique_id=650123465]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Next Leg (Enter)"
+
+[node name="RightColumn" type="VBoxContainer" parent="Root" unique_id=1906042667]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -244.0
+offset_top = 144.0
+offset_right = -16.0
+offset_bottom = 332.0
+grow_horizontal = 0
+theme_override_constants/separation = 12
+
+[node name="CPUPanel" parent="Root/RightColumn" unique_id=1471159988 instance=ExtResource("1_kqpdq")]
+layout_mode = 2
